@@ -71,7 +71,7 @@ class DosCompiler {
 
                 var log = Arrays.equals(stdout, stderr) ?
                         stdout :
-                        "stdout:%s%sstderr:%s".formatted(System.lineSeparator(), stdout, stderr);
+                        "stdout:%s%sstderr:%s".formatted(System.lineSeparator(), new String(stdout), new String(stderr));
 
                 return new CompileResult(p.exitValue(), compiledBinary, log != null ? log.toString() : "");
             } finally {
